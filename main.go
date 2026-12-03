@@ -28,13 +28,13 @@ func main() {
 	for i, req := range requests {
 		submitWG.Add(1)
 		go func() {
+			defer submitWG.Done()
 			order, err := shop.NewOrder(i+1, req.customer, req.drink)
 			if err != nil {
 				log.Printf("skipping invalid order: %v", err)
 				return
 			}
 			s.SubmitOrder(order)
-			submitWG.Done()
 		}()
 	}
 

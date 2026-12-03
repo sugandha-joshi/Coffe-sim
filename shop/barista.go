@@ -31,6 +31,7 @@ func (s *Shop) StartBaristas(count int) {
 }
 
 func (s *Shop) baristaWorker(id int) {
+	defer s.wg.Done()
 	for order := range s.Orders {
 		time.Sleep(time.Duration(order.PrepTime) * time.Millisecond)
 
